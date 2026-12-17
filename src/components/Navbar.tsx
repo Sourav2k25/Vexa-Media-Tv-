@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowRight, Play } from 'lucide-react';
-import { siteConfig } from '../data/siteConfig';
 import vexaLogo from '../assets/images/vexa_brand_logo_1787381962573.jpg';
+import { navigateTo } from '../utils/navigation';
 
 interface NavbarProps {
   onOpenShowreelModal?: () => void;
@@ -21,18 +21,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenShowreelModal }) => {
   }, []);
 
   const navLinks = [
-    { label: 'Work', href: '#work' },
-    { label: 'Services', href: '#services' },
-    { label: 'Raw → Final', href: '#transformation' },
-    { label: 'Why VEXA', href: '#why-vexa' },
-    { label: 'Client Reviews', href: '#reviews' },
-    { label: 'Team', href: '#team' },
-    { label: 'Process', href: '#process' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Work', href: '/#work' },
+    { label: 'Services', href: '/#services' },
+    { label: 'About', href: '/about' },
+    { label: 'Reviews', href: '/#reviews' },
+    { label: 'Team', href: '/#team' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'Contact', href: '/#contact' },
   ];
 
-  const handleLinkClick = () => {
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
     setMobileMenuOpen(false);
+    navigateTo(href);
   };
 
   return (
@@ -44,33 +45,35 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenShowreelModal }) => {
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <a
-          href="#"
+          href="/"
+          onClick={(e) => handleNavClick(e, '/')}
           id="brand-logo-link"
-          className="flex items-center gap-2.5 group focus:outline-none"
+          className="flex items-center gap-2.5 group focus:outline-none flex-shrink-0"
         >
           <div className="w-9 h-9 rounded-xl overflow-hidden bg-black flex items-center justify-center shadow-xs border border-black/10 group-hover:scale-105 transition-transform duration-200 flex-shrink-0">
             <img
               src={vexaLogo}
-              alt="VEXA Media"
+              alt="Vexa Media logo"
               className="w-full h-full object-cover"
               referrerPolicy="no-referrer"
             />
           </div>
-          <span className="text-xl font-extrabold tracking-tighter text-[#111111]">
+          <span className="text-xl font-extrabold tracking-tighter text-[#111111] whitespace-nowrap">
             VEXA <span className="font-light text-[#71717A]">MEDIA</span>
           </span>
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Main Navigation">
+        <nav className="hidden lg:flex items-center gap-6" aria-label="Main Navigation">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="text-[13px] font-medium uppercase tracking-widest text-[#52525B] hover:text-[#5B21B6] transition-colors relative py-1"
+              onClick={(e) => handleNavClick(e, link.href)}
+              className="text-[12px] font-medium uppercase tracking-widest text-[#52525B] hover:text-[#5B21B6] transition-colors relative py-1 whitespace-nowrap"
             >
               {link.label}
             </a>
@@ -78,13 +81,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenShowreelModal }) => {
         </nav>
 
         {/* Desktop Actions */}
-        <div className="hidden sm:flex items-center gap-3">
+        <div className="hidden sm:flex items-center gap-3 flex-shrink-0">
           {onOpenShowreelModal && (
             <button
               type="button"
               id="nav-showreel-btn"
               onClick={onOpenShowreelModal}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#111111] hover:text-[#5B21B6] rounded-full hover:bg-black/5 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#111111] hover:text-[#5B21B6] rounded-full hover:bg-black/5 transition-colors cursor-pointer whitespace-nowrap"
             >
               <Play className="w-3.5 h-3.5 fill-current text-[#5B21B6]" />
               <span>Showreel</span>
@@ -92,9 +95,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenShowreelModal }) => {
           )}
 
           <a
-            href="#contact"
+            href="/#contact"
+            onClick={(e) => handleNavClick(e, '/#contact')}
             id="nav-cta-btn"
-            className="bg-[#5B21B6] text-white px-6 py-3 rounded-full text-[13px] font-semibold flex items-center gap-2 hover:bg-[#4C1D95] transition-all shadow-lg shadow-indigo-500/10 group"
+            className="bg-[#5B21B6] text-white px-5 py-3 rounded-full text-[12px] font-semibold flex items-center gap-2 hover:bg-[#4C1D95] transition-all shadow-lg shadow-indigo-500/10 group whitespace-nowrap"
           >
             <span>LET'S WORK TOGETHER</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -104,7 +108,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenShowreelModal }) => {
         {/* Mobile Hamburger Button */}
         <div className="flex sm:hidden items-center gap-2">
           <a
-            href="#contact"
+            href="/#contact"
+            onClick={(e) => handleNavClick(e, '/#contact')}
             className="text-xs font-semibold px-4 py-2 rounded-full bg-[#5B21B6] text-white shadow-sm"
           >
             Start
@@ -133,7 +138,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenShowreelModal }) => {
               <a
                 key={link.label}
                 href={link.href}
-                onClick={handleLinkClick}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="text-sm font-semibold uppercase tracking-wider text-[#111111] py-1 hover:text-[#5B21B6] transition-colors"
               >
                 {link.label}
@@ -145,7 +150,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenShowreelModal }) => {
                 <button
                   type="button"
                   onClick={() => {
-                    handleLinkClick();
+                    setMobileMenuOpen(false);
                     onOpenShowreelModal();
                   }}
                   className="w-full flex items-center justify-center gap-2 py-3 rounded-full text-xs font-semibold bg-[#F4F4F8] text-[#111111]"
@@ -156,8 +161,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenShowreelModal }) => {
               )}
 
               <a
-                href="#contact"
-                onClick={handleLinkClick}
+                href="/#contact"
+                onClick={(e) => handleNavClick(e, '/#contact')}
                 className="w-full flex items-center justify-center gap-2 py-3.5 rounded-full text-xs font-semibold bg-[#5B21B6] text-white shadow-lg shadow-indigo-500/15 uppercase tracking-wider"
               >
                 <span>Let's Work Together</span>

@@ -29,6 +29,7 @@ export const Stats: React.FC = () => {
       className="py-16 md:py-24 bg-[#F8F8FA] border-y border-black/[0.06] relative"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="sr-only">Vexa Media Production Statistics</h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {agencyStats.map((stat, idx) => (
             <div
@@ -40,9 +41,9 @@ export const Stats: React.FC = () => {
                 <div className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111111] tracking-tight font-display mb-2 flex items-baseline">
                   <span>{stat.value}</span>
                 </div>
-                <h4 className="text-sm md:text-base font-bold text-[#111111] mb-1">
+                <h3 className="text-sm md:text-base font-bold text-[#111111] mb-1">
                   {stat.label}
-                </h4>
+                </h3>
                 {stat.description && (
                   <p className="text-xs text-[#52525B] leading-relaxed">
                     {stat.description}

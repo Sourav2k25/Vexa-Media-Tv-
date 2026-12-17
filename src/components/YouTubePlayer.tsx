@@ -5,6 +5,8 @@ import { extractYouTubeId, getYouTubeEmbedUrl, getYouTubeThumbnail } from '../ut
 interface YouTubePlayerProps {
   youtubeUrl: string;
   title: string;
+  altText?: string;
+  priority?: boolean;
   thumbnailOverride?: string;
   aspectRatio?: '16/9' | '9/16' | '4/3';
   className?: string;
@@ -17,6 +19,8 @@ interface YouTubePlayerProps {
 export const YouTubePlayer: React.FC<YouTubePlayerProps> = ({
   youtubeUrl,
   title,
+  altText,
+  priority = false,
   thumbnailOverride,
   aspectRatio = '16/9',
   className = '',
@@ -71,10 +75,12 @@ export const YouTubePlayer: React.FC<YouTubePlayerProps> = ({
           {/* Thumbnail image with subtle zoom */}
           <img
             src={imageError ? fallbackThumb : primaryThumb}
-            alt={title}
+            alt={altText || `${title} — Vexa Media video editing showcase`}
             onError={() => setImageError(true)}
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-            loading="lazy"
+            loading={priority ? 'eager' : 'lazy'}
+            decoding={priority ? 'sync' : 'async'}
+            fetchPriority={priority ? 'high' : 'auto'}
           />
 
           {/* Cinematic overlay */}
@@ -107,9 +113,9 @@ export const YouTubePlayer: React.FC<YouTubePlayerProps> = ({
             <div className="text-[10px] font-bold text-white tracking-[0.2em] uppercase opacity-80 mb-1">
               Currently Playing
             </div>
-            <h4 className="text-base md:text-lg font-bold text-white tracking-tight line-clamp-1">
+            <p className="text-base md:text-lg font-bold text-white tracking-tight line-clamp-1">
               {title}
-            </h4>
+            </p>
           </div>
         </button>
       )}

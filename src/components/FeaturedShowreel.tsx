@@ -44,6 +44,7 @@ export const FeaturedShowreel: React.FC<FeaturedShowreelProps> = ({ onOpenShowre
           <YouTubePlayer
             youtubeUrl={siteConfig.showreelYoutubeUrl}
             title={siteConfig.showreelTitle}
+            altText="Vexa Media 4K HDR master video editing showreel preview"
             thumbnailOverride="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1600&q=80"
             badgeText="4K HDR Master Reel"
             duration="1:20"
@@ -58,7 +59,7 @@ export const FeaturedShowreel: React.FC<FeaturedShowreelProps> = ({ onOpenShowre
                 <Zap className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-bold text-[#111111]">Pacing & Micro-Hooks</h4>
+                <h3 className="text-xs font-bold text-[#111111]">Pacing & Micro-Hooks</h3>
                 <p className="text-[11px] text-[#52525B] mt-0.5">Engineered pattern interrupts to eliminate drop-off.</p>
               </div>
             </div>
@@ -68,7 +69,7 @@ export const FeaturedShowreel: React.FC<FeaturedShowreelProps> = ({ onOpenShowre
                 <Volume2 className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-bold text-[#111111]">Layered Sound Design</h4>
+                <h3 className="text-xs font-bold text-[#111111]">Layered Sound Design</h3>
                 <p className="text-[11px] text-[#52525B] mt-0.5">Atmospheric room tone, foley SFX, and custom risers.</p>
               </div>
             </div>
@@ -78,7 +79,7 @@ export const FeaturedShowreel: React.FC<FeaturedShowreelProps> = ({ onOpenShowre
                 <ShieldCheck className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-bold text-[#111111]">Color & Brand Identity</h4>
+                <h3 className="text-xs font-bold text-[#111111]">Color & Brand Identity</h3>
                 <p className="text-[11px] text-[#52525B] mt-0.5">Bespoke film emulation and consistent skin tone grading.</p>
               </div>
             </div>

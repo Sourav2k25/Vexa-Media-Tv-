@@ -246,17 +246,18 @@ export const Testimonials: React.FC = () => {
                 {currentFeatured.avatar && (
                   <img
                     src={currentFeatured.avatar}
-                    alt={currentFeatured.name}
+                    alt={`${currentFeatured.name}, ${currentFeatured.company}`}
                     className="w-12 h-12 rounded-full object-cover border border-black/10 shadow-xs"
                     loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                   />
                 )}
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h4 className="text-base font-bold text-[#111111]">
+                    <h3 className="text-base font-bold text-[#111111]">
                       {currentFeatured.name}
-                    </h4>
+                    </h3>
                     <CheckCircle2 className="w-4 h-4 text-indigo-600 fill-indigo-50" title="Verified Client" />
                   </div>
                   <p className="text-xs text-[#52525B]">
@@ -391,17 +392,18 @@ export const Testimonials: React.FC = () => {
                     {review.avatar && (
                       <img
                         src={review.avatar}
-                        alt={review.name}
+                        alt={`${review.name}, ${review.company}`}
                         className="w-9 h-9 rounded-full object-cover border border-black/10 flex-shrink-0"
                         loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                       />
                     )}
                     <div className="min-w-0">
                       <div className="flex items-center gap-1">
-                        <h4 className="text-xs font-bold text-[#111111] truncate">
+                        <h3 className="text-xs font-bold text-[#111111] truncate">
                           {review.name}
-                        </h4>
+                        </h3>
                         <CheckCircle2 className="w-3 h-3 text-indigo-600 flex-shrink-0" title="Verified Review" />
                       </div>
                       <p className="text-[11px] text-[#71717A] truncate">

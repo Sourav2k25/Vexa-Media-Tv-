@@ -97,7 +97,7 @@ export const PortfolioGrid: React.FC<PortfolioGridProps> = ({ onSelectProject })
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-base font-bold text-[#111111]">Need a custom editing sample for your brand?</h4>
+              <h3 className="text-base font-bold text-[#111111]">Need a custom editing sample for your brand?</h3>
               <p className="text-xs text-[#52525B] mt-0.5">We provide test edit turnarounds for qualifying enterprise creators and brands.</p>
             </div>
           </div>

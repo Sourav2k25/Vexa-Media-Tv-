@@ -200,8 +200,10 @@ export const BeforeAfter: React.FC = () => {
               {/* Graded & Enhanced Frame */}
               <img
                 src={activePreset.finalImage}
-                alt="Final graded footage frame"
+                alt={`${activePreset.name} final color-graded edit with motion graphics by Vexa Media`}
                 className={`absolute inset-0 w-full h-full object-cover filter ${activePreset.filterStyle}`}
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
               />
 
@@ -239,9 +241,9 @@ export const BeforeAfter: React.FC = () => {
                   </div>
 
                   {/* Kinetic Animated Headline */}
-                  <h4 className="text-sm sm:text-base font-black text-white tracking-wide uppercase leading-tight drop-shadow-md">
+                  <h3 className="text-sm sm:text-base font-black text-white tracking-wide uppercase leading-tight drop-shadow-md">
                     {activePreset.badgeTitle}
-                  </h4>
+                  </h3>
 
                   {/* 3D Spec / Feature Tags */}
                   <div className="flex flex-wrap gap-1.5 pt-1">
@@ -293,8 +295,10 @@ export const BeforeAfter: React.FC = () => {
                 {/* Clean flat unedited camera frame with flat log gamma */}
                 <img
                   src={activePreset.rawImage}
-                  alt="Raw clean unedited camera footage"
+                  alt={`${activePreset.name} unedited raw camera footage before Vexa Media post-production`}
                   className="w-full h-full object-cover filter contrast-85 saturate-70 brightness-95"
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                 />
 

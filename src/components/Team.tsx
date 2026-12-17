@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Linkedin, Instagram, Users, Sparkles, ExternalLink } from 'lucide-react';
+import { Linkedin, Instagram, ExternalLink } from 'lucide-react';
 import { teamMembers } from '../data/team';
+import { navigateTo } from '../utils/navigation';
 
 export const Team: React.FC = () => {
   const [selectedDepartment, setSelectedDepartment] = useState<string>('All');
@@ -74,9 +75,10 @@ export const Team: React.FC = () => {
                     <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden bg-[#EAEAEE] border-2 border-white shadow-md flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
                       <img
                         src={member.image}
-                        alt={member.name}
+                        alt={`${member.name} — ${member.role} at Vexa Media`}
                         className="w-full h-full object-cover"
                         loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
@@ -136,7 +138,11 @@ export const Team: React.FC = () => {
                   </div>
 
                   <a
-                    href="#contact"
+                    href="/#contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo('/#contact');
+                    }}
                     className="text-xs font-bold text-[#111111] hover:text-[#5B21B6] flex items-center gap-1 transition-colors group-hover:translate-x-0.5 duration-200"
                   >
                     <span>Book with {member.name.split(' ')[0]}</span>

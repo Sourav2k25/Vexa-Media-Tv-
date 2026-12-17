@@ -56,17 +56,17 @@ export const Hero: React.FC<HeroProps> = ({ onOpenShowreelModal }) => {
           {/* Large Headline */}
           <h1 
             id="hero-headline"
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-[72px] font-bold text-[#111111] tracking-tight leading-[1.05] mb-6 text-balance"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-[70px] font-bold text-[#111111] tracking-tight leading-[1.05] mb-6 text-balance"
           >
-            We Turn Raw Footage Into Content That{' '}
+            Professional Video Editing That Makes Your Content{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5B21B6] to-[#8B5CF6]">
-              Performs.
+              Stand Out
             </span>
           </h1>
 
           {/* Supporting Copy */}
           <p className="text-base sm:text-lg md:text-xl text-[#52525B] max-w-2xl font-normal leading-relaxed text-balance mb-8 md:mb-10">
-            {siteConfig.heroSubheadline}
+            Vexa Media is a professional video editing agency helping content creators, YouTubers, podcasters, and businesses turn raw footage into high-retention stories.
           </p>
 
           {/* CTA Buttons */}
@@ -134,6 +134,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenShowreelModal }) => {
             <YouTubePlayer
               youtubeUrl={siteConfig.showreelYoutubeUrl}
               title={siteConfig.showreelTitle}
+              altText="Vexa Media 2026 professional video editing agency showreel thumbnail"
+              priority={true}
               thumbnailOverride={heroShowreelThumbnail}
               badgeText="Agency Showreel 2026"
               duration="1:20"

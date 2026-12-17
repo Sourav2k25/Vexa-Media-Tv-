@@ -25,10 +25,11 @@ export const VideoCard: React.FC<VideoCardProps> = ({ project, onSelect }) => {
       <div className="relative aspect-video w-full overflow-hidden bg-[#EAEAF0]">
         <img
           src={imageError ? fallbackThumb : thumbnail}
-          alt={project.title}
+          alt={`${project.title} — ${project.category} video editing project by Vexa Media`}
           onError={() => setImageError(true)}
           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           loading="lazy"
+          decoding="async"
         />
 
         {/* Gradient overlay */}
@@ -71,9 +72,9 @@ export const VideoCard: React.FC<VideoCardProps> = ({ project, onSelect }) => {
             <span>{project.client}</span>
             <span>{project.year}</span>
           </div>
-          <h4 className="text-base font-bold text-[#111111] leading-snug group-hover:text-[#5B21B6] transition-colors line-clamp-2">
+          <h3 className="text-base font-bold text-[#111111] leading-snug group-hover:text-[#5B21B6] transition-colors line-clamp-2">
             {project.title}
-          </h4>
+          </h3>
         </div>
 
         {project.tags && project.tags.length > 0 && (
