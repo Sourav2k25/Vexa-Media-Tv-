@@ -1,0 +1,6 @@
+{
+  "name": "VEXA Media",
+  "description": "VEXA Media transforms raw footage into high-retention, cinematic video content for creators, brands, agencies and businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

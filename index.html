@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <script>
+      (function() {
+        try {
+          if (typeof window !== 'undefined' && window.fetch) {
+            var _nativeFetch = window.fetch.bind(window);
+            Object.defineProperty(window, 'fetch', {
+              get: function() {
+                return _nativeFetch;
+              },
+              set: function(fn) {
+                _nativeFetch = fn;
+              },
+              configurable: true,
+              enumerable: true
+            });
+          }
+        } catch (e) {
+          // ignore if already configurable or locked
+        }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VEXA Media — Premium Video Editing & Creative Post-Production</title>
+    <meta name="description" content="VEXA Media transforms raw footage into high-retention, cinematic video content for creators, brands, agencies and businesses." />
+    <meta name="keywords" content="video editing agency, post production, YouTube video editor, short form content, documentary editing, motion graphics, video creator agency" />
+    <meta property="og:title" content="VEXA Media — Premium Video Editing & Creative Post-Production" />
+    <meta property="og:description" content="We turn raw footage into content that performs. High-retention video editing and creative direction for creators, brands, and businesses." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="VEXA Media" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="VEXA Media — Premium Video Editing & Creative Post-Production" />
+    <meta name="twitter:description" content="We turn raw footage into content that performs. High-retention video editing for top creators and brands." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Cabinet+Grotesk:wght@500;700;800;900&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-[#F8F8FA] text-[#121217] font-sans antialiased selection:bg-[#5E43F3]/15 selection:text-[#5E43F3] overflow-x-hidden min-h-screen">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
