@@ -17,6 +17,12 @@ export const socialLinks: SocialLink[] = [
     url: 'https://www.instagram.com/vexa_media_?igsi=MWJ6dDc0NGVkb2Nidw==',
     label: 'Instagram',
     handle: '@vexa_media_'
+  },
+  {
+    platform: 'LinkedIn',
+    url: 'https://www.linkedin.com/company/vexa-mediatv',
+    label: 'LinkedIn',
+    handle: 'vexa-mediatv'
   }
 ];
 

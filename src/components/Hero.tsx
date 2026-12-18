@@ -102,7 +102,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenShowreelModal }) => {
           {/* Clean Metric Counters */}
           <div className="pt-8 border-t border-black/5 grid grid-cols-3 gap-6 sm:gap-16 w-full max-w-xl mb-8">
             <div>
-              <div className="text-2xl sm:text-3xl font-bold text-[#111111] tracking-tight">1000+</div>
+              <div className="text-2xl sm:text-3xl font-bold text-[#111111] tracking-tight">1600+</div>
               <div className="text-[11px] uppercase tracking-wider text-[#71717A] mt-1 font-medium">Projects Edited</div>
             </div>
             <div>

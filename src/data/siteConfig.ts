@@ -26,8 +26,8 @@ export const agencyStats: StatItem[] = [
   },
   {
     id: 'projects',
-    value: '1000+',
-    numericValue: 1000,
+    value: '1600+',
+    numericValue: 1600,
     suffix: '+',
     label: 'Projects Completed',
     description: 'From viral shorts to long-form cinematic documentaries'
